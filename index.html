@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prince | Spatial Data Science &amp; Earth Observation Researcher</title>
+  <meta name="description" content="Portfolio of Prince — Spatial Data Science &amp; Earth Observation Researcher at the University of Delhi working on GeoAI runtime verification, Himalayan GLOF modeling, and open-source GIS.">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: #fcfaf6;
+      color: #241f1a;
+      scroll-behavior: auto;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #241f1a;
+      background-color: #fcfaf6;
+    }
+
+    a {
+      color: #6b4423;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid #e6dfd3;
+      background-color: #fcfaf6;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #4a321d;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: #4a4035;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #6b4423;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background-color: #f4ede1;
+      border-bottom: 1px solid #e4dac9;
+      padding: 44px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #734c29;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: #1f1914;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .hero-role {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #3f352b;
+      margin-bottom: 14px;
+    }
+
+    .hero-bio {
+      color: #4f4438;
+      margin-bottom: 20px;
+      max-width: 540px;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid #d4c8b5;
+      border-radius: 5px;
+      background-color: #fcfaf6;
+      color: #2e261f;
+    }
+
+    .btn-link.primary {
+      background-color: #5c3d22;
+      border-color: #5c3d22;
+      color: #fcfaf6;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    .hero-photo-wrap {
+      background-color: #fcfaf6;
+      border: 1px solid #ddd2c0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    /* Main Content */
+    main {
+      padding: 40px 0 60px;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #4a321d;
+      border-bottom: 1px solid #e4dac9;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    /* Featured Press Box */
+    .press-box {
+      border: 1px solid #e2d8c7;
+      border-left: 4px solid #6b4423;
+      background-color: #f4ede1;
+      padding: 16px 20px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .press-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #734c29;
+      margin-bottom: 3px;
+    }
+
+    .press-title {
+      font-weight: 600;
+      color: #1f1914;
+      font-size: 1rem;
+    }
+
+    .press-source {
+      font-size: 0.88rem;
+      color: #54493d;
+    }
+
+    /* About & Focus */
+    .about-text {
+      color: #362e26;
+      margin-bottom: 18px;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .focus-item {
+      border: 1px solid #e6dfd3;
+      border-radius: 6px;
+      padding: 16px;
+      background-color: #ffffff;
+    }
+
+    .focus-item h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #241d17;
+      margin-bottom: 6px;
+    }
+
+    .focus-item p {
+      font-size: 0.9rem;
+      color: #54493d;
+      line-height: 1.55;
+    }
+
+    /* Publications */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pub-item {
+      border-bottom: 1px solid #ece5d9;
+      padding-bottom: 16px;
+    }
+
+    .pub-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 4px;
+    }
+
+    .pub-title {
+      font-weight: 700;
+      color: #1f1914;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5c3d22;
+      background-color: #f4ede1;
+      border: 1px solid #dfd3bf;
+      padding: 2px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pub-meta {
+      font-size: 0.89rem;
+      color: #5c5043;
+      margin-bottom: 6px;
+    }
+
+    .pub-desc {
+      font-size: 0.93rem;
+      color: #362e26;
+    }
+
+    /* Software & Systems Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid #e6dfd3;
+      border-radius: 6px;
+      padding: 18px;
+      background-color: #ffffff;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1f1914;
+    }
+
+    .card-date {
+      font-size: 0.84rem;
+      color: #706354;
+      white-space: nowrap;
+    }
+
+    .card-sub {
+      font-size: 0.87rem;
+      color: #6b4423;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.91rem;
+      color: #4f4438;
+      line-height: 1.55;
+    }
+
+    .card-links {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    /* Experience */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .exp-item {
+      border: 1px solid #e6dfd3;
+      border-radius: 6px;
+      padding: 18px 20px;
+      background-color: #ffffff;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .exp-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1f1914;
+    }
+
+    .exp-date {
+      font-size: 0.87rem;
+      color: #706354;
+    }
+
+    .exp-role {
+      font-size: 0.9rem;
+      color: #5c5043;
+      margin-bottom: 10px;
+    }
+
+    ul.clean-list {
+      padding-left: 18px;
+      color: #362e26;
+      font-size: 0.93rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 6px;
+    }
+
+    ul.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Two-column layout for Education & Training/Fieldwork */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      border: 1px solid #e6dfd3;
+      border-radius: 6px;
+      padding: 18px 20px;
+      background-color: #ffffff;
+    }
+
+    .box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1f1914;
+      margin-bottom: 10px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .skill-box {
+      border: 1px solid #e4dac9;
+      border-radius: 6px;
+      padding: 16px 18px;
+      background-color: #f4ede1;
+    }
+
+    .skill-box h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #5c3d22;
+      margin-bottom: 6px;
+    }
+
+    .skill-box p {
+      font-size: 0.9rem;
+      color: #362e26;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #e4dac9;
+      background-color: #f4ede1;
+      padding: 24px 0;
+      font-size: 0.9rem;
+      color: #4f4438;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid,
+      .focus-grid,
+      .card-grid,
+      .two-col,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 32px 0;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .pub-header {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">Prince</div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#software">Software</a>
+        <a href="#experience">Experience</a>
+        <a href="#background">Education &amp; Fieldwork</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">University of Delhi &middot; New Delhi, India</div>
+        <h1>Prince</h1>
+        <div class="hero-role">Spatial Data Science &amp; Earth Observation Researcher</div>
+        <p class="hero-bio">
+          Undergraduate researcher in Geography building verifiable GeoAI systems, physics-guided flood surrogates, and open-source geospatial tools for Himalayan hazard assessment and multi-sensor satellite analysis.
+        </p>
+        <div class="hero-links">
+          <a class="btn-link primary" href="mailto:official.princesuthar@gmail.com">official.princesuthar@gmail.com</a>
+          <a class="btn-link" href="https://orcid.org/0009-0008-5483-2837" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a class="btn-link" href="https://github.com/sutharprin098" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn-link" href="https://www.linkedin.com/in/prince-suthar-79552428a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="prince.jpg" alt="Prince — Spatial Data Science and Earth Observation Researcher">
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Featured Press -->
+    <section aria-label="Featured Story">
+      <div class="press-box">
+        <div>
+          <div class="press-label">Featured Story &middot; The Startup.ge</div>
+          <div class="press-title">&ldquo;At 19, He Is Building One Studio for Messy Satellite Data&rdquo;</div>
+          <div class="press-source">Profile on building autonomous satellite workflows and geospatial tooling.</div>
+        </div>
+        <a class="btn-link" href="https://thestartup.ge/articles/at-19-he-is-building-one-studio-for-messy-satellite-data?token=f044c1e6-54ac-4e74-9a41-750b3944dbc9" target="_blank" rel="noopener noreferrer">Read Article &rarr;</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title">About &amp; Research Focus</h2>
+      <p class="about-text">
+        I am an undergraduate Geography researcher at Dr. Bhim Rao Ambedkar College, University of Delhi (BA Hons. Geography with Research, 4-Year Track, First Class Standing). My work combines Remote Sensing, GIS, and machine learning to address high-mountain hazard vulnerability and reliability gaps in automated spatial pipelines. Dedicated to open science, I publish open datasets, preprints, and production GIS software in Python, PyTorch, and PyQGIS.
+      </p>
+      <div class="focus-grid">
+        <div class="focus-item">
+          <h3>Himalayan GLOF Modeling</h3>
+          <p>Bayesian neural networks and physics-guided hydraulic surrogates using Sentinel-1/2, SRTM, and ERA5-Land for early precursor alerts and downstream flood routing.</p>
+        </div>
+        <div class="focus-item">
+          <h3>GeoAI Runtime Verification</h3>
+          <p>Automated detection and repair of CRS mismatches, MAUP errors, topology breaks, and spatial statistics pitfalls in agentic GIS workflows.</p>
+        </div>
+        <div class="focus-item">
+          <h3>Spatial Accessibility &amp; Siting</h3>
+          <p>Multi-criteria decision modeling (AHP/MCDM), village isolation mapping, underground CCS siting, and post-mining solar reclamation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Publications -->
+    <section id="research">
+      <h2 class="section-title">Selected Research &amp; Publications</h2>
+      <div class="pub-list">
+
+        <article class="pub-item">
+          <div class="pub-header">
+            <div class="pub-title">A Multi-Label Heteroscedastic Bayesian Neural Network for Dynamic Glacial Lake Outburst Flood Precursor Tracking in the Himalaya</div>
+            <span class="tag">Under Review &middot; 2026</span>
+          </div>
+          <div class="pub-meta">First Author (with Dr. Tara Shanker Chaudhary) &middot; Target: <em>Natural Hazards</em> (Springer Nature)</div>
+          <p class="pub-desc">
+            Built a 3,756-parameter multi-label BNN over a 50-event Himalayan GLOF catalogue (1975&ndash;2024; SRTM, ERA5-Land, USGS), reaching 0.70&ndash;0.84 ROC-AUC across five failure pathways (six-head mean 0.76) and triggering 4&ndash;6 day early alerts in 2024&ndash;2025 Nepal hindcasts.
+          </p>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-header">
+            <div class="pub-title">Physics-Guided Machine Learning Surrogate for Glacial Lake Dam-Breach Flood-Depth, Velocity, and Arrival-Time Prediction along the Chandra&ndash;Bhaga Corridor, Western Himalaya</div>
+            <span class="tag">Under Review &middot; 2026</span>
+          </div>
+          <div class="pub-meta">First Author (with Dr. Tara Shanker Chaudhary) &middot; Western Himalaya</div>
+          <p class="pub-desc">
+            Trained a Physics-Guided Neural Network on a 40-scenario, 9,060-reach 1-D Muskingum&ndash;Cunge ensemble (Samudra Tapu 150 km, Gepang Gath 75.5 km), achieving <em>R</em><sup>2</sup> = 0.9880 (depth), 0.9848 (velocity), and 0.9962 (arrival time) at a 309&times; speedup (9.18 ms) with 90% Split Conformal intervals.
+          </p>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-header">
+            <div class="pub-title">VeriGeo: Runtime Validation and Repair for Projections, Areal Interpolation, Topology, and Spatial Statistics in Automated GIS</div>
+            <span class="tag">Preprint &middot; Nov 2026</span>
+          </div>
+          <div class="pub-meta">
+            Sole Author &middot;
+            <a href="https://doi.org/10.31223/X5S81P" target="_blank" rel="noopener noreferrer">EarthArXiv DOI: 10.31223/X5S81P</a> &middot;
+            <a href="https://github.com/sutharprin098/VeriGeo" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          </div>
+          <p class="pub-desc">
+            Built a Python runtime validation layer resolving CRS, MAUP, topology, and spatial statistics errors; raised pass rate from 14.3% to 95.7% (70 tasks, 535 runs, 25.44 ms latency), cutting geodesic area error from 35.0% to 0.024%.
+          </p>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-header">
+            <div class="pub-title">AI-Based Monitoring and Future Prediction of High-Altitude Glacial Lakes for GLOF Risk Assessment in Himachal Pradesh</div>
+            <span class="tag">Ongoing Thesis</span>
+          </div>
+          <div class="pub-meta">Undergraduate Dissertation &middot; Western Himalayas, Himachal Pradesh</div>
+          <p class="pub-desc">
+            Combined Sentinel-1 SAR and Sentinel-2 MSI in Python (GEE, Rasterio) with a PyTorch BNN and Copernicus 30m DEM routing to forecast lake expansion, breach uncertainty, and downstream flood exposure across 3 high-risk glacial lakes.
+          </p>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-header">
+            <div class="pub-title">Community Isolation Risk along the NH-7 Himalayan Transport Corridor</div>
+            <span class="tag">Esri India UC 2026 Selection</span>
+          </div>
+          <div class="pub-meta">
+            Independent Lead Spatial Researcher &middot; Sept 2026 &middot;
+            <a href="https://doi.org/10.5281/zenodo.23670659" target="_blank" rel="noopener noreferrer">Zenodo DOI: 10.5281/zenodo.23670659</a>
+          </div>
+          <p class="pub-desc">
+            Modeled village accessibility across 3,419 settlements (15 km buffer) using Copernicus GLO-30 DEM, OSM, Census data, AHP weights, and field ground-truthing in Rudraprayag; published open dataset on CERN/Zenodo.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Software & Systems -->
+    <section id="software">
+      <h2 class="section-title">Systems Architecture &amp; Open-Source Software</h2>
+      <div class="card-grid">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Caldrexa Inc.</h3>
+            <span class="card-date">Oct 2026 &ndash; Present</span>
+          </div>
+          <div class="card-sub">Founder &amp; Systems Architect &middot; Autonomous Geospatial AI OS</div>
+          <p>
+            Architected a node-based geospatial operating system executing AI-synthesized satellite processing pipelines as directed acyclic graphs (DAG) with AST syntax verification, integrating Google Earth Engine, Copernicus Sentinel telemetry, and Penn State GAS across 40+ dynamic spatial nodes.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>AutoGIS (v1.0.3)</h3>
+            <span class="card-date">Oct 2026</span>
+          </div>
+          <div class="card-sub">Creator &amp; Lead Architect &middot; QGIS Plugin ID: 6782</div>
+          <p>
+            Autonomous QGIS plugin featuring 64+ spatial analytical tools integrated with Google Earth Engine for automated raster algebra, cloud masking, and spatial ETL workflows. Surpassed 2,000+ active global users on the official QGIS Plugin Repository.
+          </p>
+          <div class="card-links">
+            <a href="https://plugins.qgis.org/plugins/" target="_blank" rel="noopener noreferrer">QGIS Plugin Repository &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>GeoLibre</h3>
+            <span class="card-date">Oct 2026</span>
+          </div>
+          <div class="card-sub">Core Open-Source Contributor &middot; 8.3k+ GitHub Stars Ecosystem</div>
+          <p>
+            Authored an accepted core pull request (14 files, ~1,400 lines) enabling regional administrative querying and automated GeoJSON streaming by resolving Git LFS pointer and CORS bottlenecks. Indexed as a benchmark reference solution in the XERJ Public Corpus Hub.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Terra AI</h3>
+            <span class="card-date">Dec 2025 &ndash; Apr 2026</span>
+          </div>
+          <div class="card-sub">Founder &amp; Lead Developer &middot; Completed R&amp;D Proof-of-Concept</div>
+          <p>
+            Architected a proof-of-concept autonomous spatial AI engine exploring Multi-Agent LLM swarms for geospatial ETL automation, coordinate re-projection, and raster algebra execution.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title">Professional Experience &amp; Consulting</h2>
+      <div class="exp-list">
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Independent Geospatial Consultant</div>
+            <div class="exp-date">Jan 2025 &ndash; Present &middot; Remote / Client-Facing</div>
+          </div>
+          <div class="exp-role">Lead Consultant &amp; Spatial Analyst</div>
+          <ul class="clean-list">
+            <li><strong>Post-Mining Solar Reclamation (Confidential Client Project):</strong> Conducted multi-criteria suitability modeling for a decommissioned open-cast coal mine to evaluate land repurposing for utility-scale solar farms using Cost Efficiency Index (CEI) and Solar Potential Index (SPI).</li>
+            <li><strong>Utility Solar Siting (Pune):</strong> Executed Multi-Criteria Decision Making (MCDM) across 20+ geospatial layers (solar irradiance, grid proximity, slope, land-use zoning) for utility-scale solar siting.</li>
+            <li><strong>Healthcare Accessibility (Ludhiana):</strong> Modeled travel-time isochrones and service-area catchments to identify optimal emergency medical facility placement.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Carbon X Services Pvt. Ltd.</div>
+            <div class="exp-date">Mar 2026 &ndash; Jun 2026 &middot; Remote</div>
+          </div>
+          <div class="exp-role">GIS Analyst &middot; Industrial Decarbonisation &amp; CCUS</div>
+          <ul class="clean-list">
+            <li>Conducted geological and spatial suitability modeling for underground Carbon Capture and Storage (CCS) to sequester industrial emissions from heavy steel manufacturing facilities.</li>
+            <li>Integrated deep geological basin integrity, fault line and seismic risk buffers, proximity to steel emission clusters, and land-use restrictions to delineate optimal subsurface injection zones.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Education, Training & Fieldwork -->
+    <section id="background">
+      <h2 class="section-title">Education, Training &amp; Field Research</h2>
+      <div class="two-col">
+
+        <div class="box">
+          <h3>Education</h3>
+          <p style="font-weight: 600; color: #1f1914;">University of Delhi &ndash; Dr. Bhim Rao Ambedkar College</p>
+          <p style="font-size: 0.9rem; color: #5c5043; margin-bottom: 8px;">BA (Hons.) Geography with Research (4-Year Track) &middot; First Class Standing &middot; Expected July 2027</p>
+          <p style="font-size: 0.9rem; color: #362e26; margin-bottom: 16px;">
+            <strong>Core Modules:</strong> Remote Sensing &amp; GIS, Geostatistics, Cartography &amp; Geovisualization, Environmental Geomorphology, Terrain Modeling, Quantitative Research Methodologies.
+          </p>
+
+          <h3>Field Expeditions &amp; Leadership</h3>
+          <ul class="clean-list">
+            <li><strong>Rudraprayag, Uttarakhand:</strong> In-situ landslide hazard mapping and waypoint ground-truthing along the Mastura corridor for community isolation assessment.</li>
+            <li><strong>Jaisalmer, Rajasthan:</strong> Household demographic and socio-economic field surveys on rural adaptation in arid ecosystems.</li>
+            <li><strong>BHU-CHETNA (2024, 2025):</strong> Headed technical coordination and digital spatial exhibits for University Geo Fests.</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>Research Training &amp; Certifications</h3>
+          <ul class="clean-list">
+            <li><strong>ICMR &amp; ESDA India:</strong> Capacity Building Workshop on Environmental Health, Exposure Assessment, and Data-Driven Modelling (supported by Ministry of Health and Family Welfare, Govt. of India).</li>
+            <li><strong>United Nations University (UNU-IAS):</strong> Net Zero 101 &ndash; Carbon Policy, Measurement &amp; Climate Modeling (2026).</li>
+            <li><strong>The Open University (OpenLearn):</strong> Climate Change and Renewable Energy Spatial Modeling (2026).</li>
+            <li><strong>Esri India User Conference 2026:</strong> National Call for Maps Selection &amp; Showcase Certificate.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <h2 class="section-title">Technical &amp; Architectural Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Earth Observation &amp; GIS</h3>
+          <p>Copernicus DEM GLO-30, Sentinel-1 SAR, Sentinel-2 Optical, Landsat 8/9, Google Earth Engine (GEE), ArcGIS Pro, QGIS, ESA SNAP, GDAL, GeoPandas.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Machine Learning &amp; Deep Learning</h3>
+          <p>PyTorch (boundary segmentation, CNNs), TensorRT FP16, ByteTrack Re-ID, scikit-learn, OpenCV, physics-informed neural network concepts.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Systems &amp; Computing</h3>
+          <p>Linux / Unix shell scripting, Git/GitHub, QGIS, ESRI ecosystem, Python 3, FastAPI, C++, CUDA basics, Conda, High-Performance Computing (HPC) batch environments, Docker.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Spatial Modeling &amp; Methodologies</h3>
+          <p>AHP Multi-Criteria Decision Making (MCDM), Solar Siting Indices (CEI, SPI), Composite Suitability Modeling, Underground CCS Siting, Terrain Geomorphometry, In-Situ Ground-Truthing, Open Science (Zenodo, ORCID).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Prince &middot; Spatial Data Science &amp; Earth Observation Researcher</div>
+      <div class="footer-links">
+        <a href="mailto:official.princesuthar@gmail.com">official.princesuthar@gmail.com</a>
+        <a href="https://orcid.org/0009-0008-5483-2837" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="https://github.com/sutharprin098" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/prince-suthar-79552428a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
